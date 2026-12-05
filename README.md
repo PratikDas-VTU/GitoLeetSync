@@ -10,6 +10,26 @@ A zero-backend, open-source Chrome/Chromium Manifest V3 extension that **backfil
 
 ---
 
+## Product Demo
+
+[![GitoLeetSync Product Demo](./demo/gitoleetsync-preview.gif)](./demo/gitoleetsync-demo.mp4)
+
+> **[▶ Watch the full 1080p narrated demo video with audio (MP4)](./demo/gitoleetsync-demo.mp4)** · **[⬇ Download Extension ZIP (Releases)](https://github.com/PratikDas-VTU/GitoLeetSync/releases/latest)**
+
+---
+
+## Why GitoLeetSync?
+
+| Capability | GitoLeetSync | Typical Sync Extensions |
+| --- | --- | --- |
+| **Historical Backfill** | Full backlog scan + deduped batch import | New solves only or brittle one-by-one sync |
+| **Solve Detection** | **3-layer** (`MAIN` fetch/XHR + `webRequest` + DOM) + background catch-up | Fragile DOM scraping (breaks on LeetCode UI updates) |
+| **GitHub Rate Limits** | Atomic **Git Data API** batched commits + Retry-After backoff | Single-file commits prone to secondary `403`/`429` limits |
+| **Privacy & Servers** | **100% browser-local** (`chrome.storage.local` only) | External OAuth relay backends |
+| **Pricing & License** | **100% Free forever** · MIT Open Source | Freemium tiers / abandoned forks |
+
+---
+
 ## Features
 
 - **Historical Backfill Studio (`dashboard.html`)**

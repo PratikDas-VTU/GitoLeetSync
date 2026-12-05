@@ -54,6 +54,50 @@ Then load the generated `dist/` folder via **Load unpacked**.
 
 ---
 
+## Setup Guide
+
+### 1. Sign in to LeetCode
+1. Open [leetcode.com](https://leetcode.com) in the **same browser profile** and sign in to your account.
+2. Pin **GitoLeetSync** from your browser's Extensions menu and click its toolbar icon.
+3. Verify the header shows **`LC: @your_username`** with a green dot *(if it says `Check LC session`, make sure your `leetcode.com` tab is signed in and click the refresh icon `↻` next to it)*.
+
+### 2. Connect Your GitHub Account
+In the popup's **1. Connect GitHub** card, choose either method:
+
+#### Option A — Personal Access Token (Fastest)
+* **Classic Token (2 clicks):**
+  1. Keep **Personal Token** selected and click **Create token** inside the popup (opens GitHub with the `repo` scope pre-checked).
+  2. Pick an expiration, click **Generate token**, and copy the `ghp_...` token.
+  3. Paste it into GitoLeetSync and click **Verify & Connect GitHub**.
+* **Fine-Grained Token (Locked to a single repository):**
+  1. Go to GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+  2. Under **Repository access**, pick **Only select repositories** and choose your solutions repo.
+  3. Under **Repository permissions**, set **Contents** to **Read and write** *(also set **Administration: Read and write** if you want to create a brand-new repo from the extension)*.
+  4. Copy the `github_pat_...` token, paste it into GitoLeetSync, and click **Verify & Connect GitHub**.
+
+#### Option B — GitHub OAuth Device Flow (No PAT pasting)
+1. Go to GitHub **Settings → Developer settings → OAuth Apps → New OAuth App** (set any name and `https://github.com` for Homepage/Callback URL).
+2. Check **Enable Device Flow**, save, and copy the **Client ID** (no `client_secret` required).
+3. Switch to the **OAuth Device Flow** tab in GitoLeetSync, paste the Client ID, click **Generate Device Code**, then click **Open GitHub Verification** and enter the 8-character code.
+
+### 3. Link or Create Your Target Repository
+In **2. Target Repository**:
+* Search and click an existing repository, **or**
+* Click **New Repo**, enter a name (e.g. `DSA-LeetCode`), choose **Public** or **Private**, and click **Create & Link Repository**.
+
+### 4. Backfill All Old Submissions
+1. Click **Sync Studio** in the popup to open the full-page **Historical Backfill** tab.
+2. *(Optional)* Adjust **Deduplication**, **Commit Mode** (*Batched*, *Individual Current Date*, or *Backdated Individual*), and **Batch Size** (and customize folder layout or commit message template under **Sync & Repo Settings**).
+3. Keep your `leetcode.com` tab open and click **Scan Backlog** to preview what is already in GitHub vs. what needs uploading.
+4. Click **Start Import** to push all missing past solutions safely in batches. You can pause, resume, or retry failed items at any time.
+
+### 5. Continuous Live Sync Going Forward
+* **Automatic:** Click **Submit** on any `leetcode.com` problem. When judged **`Accepted`**, a bottom-right toast confirms **Synced to GitHub ↗** with a direct link to the committed file.
+* **On-demand / Manual:** Open any past submission page (`/problems/<slug>/submissions/<id>/`) and click the floating **Sync Submission to GitHub** pill in the bottom-right.
+* **Catch-up Check:** Runs automatically in the background (default every **30 minutes**), or click **Check Now** in the popup anytime.
+
+---
+
 ## How Syncing Works
 
 1. **LeetCode Session Reuse:** Runs locally in your browser profile using your logged-in `leetcode.com` session (automatically routing API calls through an active `leetcode.com` tab when open, with background fallback).
